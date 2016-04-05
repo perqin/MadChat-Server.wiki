@@ -1,4 +1,20 @@
 # Content
-  * Overview
+  * [Overview](#overview)
 
 # Overview
+MadChat use socket to allow chattings among clients. The server side maintains the information of clients. ++For now the server side don't store the information of clients and user registering feature is under development.++
+
+# Get started
+## Client log on and log off
+Client have to log on before starting a chat. Since the server side will not maintain the client data, it is really simple to log on. Just post necessary data to server side and you will get an unique id. When logging on you can manually log off, or you will be forced logging off if you lose connection with other clients.
+
+## Get online user list
+You can easily get all the online user list after logged on.
+
+## Start chat with specific user
+Each client is assigned with an unique id. Use socket API to start chatting.
+
+# REST API for client side
+## User
+| hello | hello |
+|-------|-------|
