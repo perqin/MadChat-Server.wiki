@@ -2,7 +2,7 @@
   * [Overview](#overview)
 
 # Overview
-MadChat use socket to allow chattings among clients. The server side maintains the information of clients. _For now the server side don't store the information of clients and user registering feature is under development._
+MadChat use socket to allow chattings among clients. The server side maintains the information of clients. _For now the server side doesn't store the information of clients and user registering feature is under development._
 
 # Get started
 ## Client log on and log off
