@@ -16,5 +16,8 @@ Each client is assigned with an unique id. Use socket API to start chatting.
 
 # REST API for client side
 ## User
-| hello | hello |
-|-------|-------|
+| Uri        | Method | Description          | Params   | Description | Response |
+|:----------:|:------:|----------------------|----------|-------------|---|
+| /users     | GET    | Get online user list | -        | -           | - |
+| /users     | POST   | Log on               | nickname | nickname    | - |
+| /users/:id | DELETE | Log off              | -        | -           | - |
