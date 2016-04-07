@@ -53,7 +53,7 @@ Content of `json` type is plain text formatted in json.
 ### Log on
 Because sockets and http conenctions are seperated, a newly connected socket cannot know the `user id` of current client. Thus you should send such data as soon as you connect to the server via socket.
   * Content type: `json`
-  *
+  * 
     Content example:
     ```
     hello
