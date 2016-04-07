@@ -53,8 +53,34 @@ Content of `json` type is plain text formatted in json.
 ### Log on
 Because sockets and http conenctions are seperated, a newly connected socket cannot know the `user id` of current client. Thus you should send such data as soon as you connect to the server via socket.
   * Content type: `json`
-  * 
-    Content example:
+  * Content example:
     ```
-    hello
+    {
+      "api": "user_id",
+      "data": {
+        "user_id": "1cac56bcb4bc89adbcbb61cdabc32331"
+      }
+    }
+    ```
+
+### Send message
+This powerful API allows you to send many types of message(if supported).
+  * Content type: 'json'
+  * Content example:
+    ```
+    {
+      "api": "send_msg",
+      "data": {
+        "from": {
+          "id": ""
+        },
+        "to": {
+          "id": ""
+        },
+        "msg": {
+          "type": "text",
+          "text": "Hello, my name is Foo Bar!"
+        }
+      }
+    }
     ```
