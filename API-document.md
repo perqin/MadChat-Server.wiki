@@ -23,5 +23,17 @@ Each client is assigned with an unique id. Use socket API to start chatting.
 | /users/:id | DELETE | Log off              | -        | -           | - |
 
 # Socket connections
+## Socket data format
 All data sent to server is in following format:
-1cac56bcb4bc89adbcbb61cdabc3bad1
+```
+1cac56bcb4bc89adbcbb61cdabc32331json{"foo":"bar"}
+```
+32 chars for `user id`, 4 chars for `content type` and the rest for `content`, which is decided by `content type`.
+
+## User id
+The first part is user id. You should retrieve and store it locally by REST API documented [above](#user).
+
+## Content type
+Content type describes the type of the third part `content`. It tells the server how to process the `content`. Currently  accepted types are listed below. *Note that all the plain text in `content` should be encoded in UTF-8.*
+### json
+Content of `json` type is plain text formatted in json.
