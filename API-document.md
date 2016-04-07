@@ -72,10 +72,10 @@ This powerful API allows you to send many types of message(if supported).
       "api": "send_msg",
       "data": {
         "from": {
-          "id": ""
+          "id": "1cac56bcb4bc89adbcbb61cdabc32331"
         },
         "to": {
-          "id": ""
+          "id": "1cac56bcb4bc89adbcbb61cdabc32333"
         },
         "msg": {
           "type": "text",
