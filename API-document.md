@@ -1,5 +1,16 @@
 # Content
   * [Overview](#overview)
+  * [Get started](#get-started)
+    + [Client log on and log off](#client-log-on-and-log-off)
+    + [Get online user list](#get-online-user-list)
+    + [Start chat with specific user](#start-chat-with-specific-user)
+  * [REST API for client side](#rest-api-for-client-side)
+    + [User](#user)
+  * [Socket connections](#socket-connections)
+    + [Socket data format](#socket-data-format)
+    + [User id](#user-id)
+    + [Content type](#content-type)
+      - [json](#json)
 
 # Overview
 MadChat use socket to allow chatting among clients. The server side maintains the information of clients. _For now the server side doesn't store the information of clients and user registering feature is under development._
@@ -28,7 +39,7 @@ All data sent to server is in following format:
 ```
 1cac56bcb4bc89adbcbb61cdabc32331json{"foo":"bar"}
 ```
-32 chars for `user id`, 4 chars for `content type` and the rest for `content`, which is decided by `content type`.
+where the first 32 chars stand for `user id`, the next 4 chars stand for `content type` and the rest stand for `content` specified by `content type`.
 
 ## User id
 The first part is user id. You should retrieve and store it locally by REST API documented [above](#user).
@@ -37,3 +48,13 @@ The first part is user id. You should retrieve and store it locally by REST API 
 Content type describes the type of the third part `content`. It tells the server how to process the `content`. Currently  accepted types are listed below. *Note that all the plain text in `content` should be encoded in UTF-8.*
 ### json
 Content of `json` type is plain text formatted in json.
+
+## API
+### Log on
+Because sockets and http conenctions are seperated, a newly connected socket cannot know the `user id` of current client. Thus you should send such data as soon as you connect to the server via socket.
+  * Content type: `json`
+  *
+    Content example:
+    ```
+    hello
+    ```
