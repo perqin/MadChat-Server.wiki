@@ -51,12 +51,24 @@ Content of `json` type is plain text formatted in json.
 
 ## API
 ### Log on
-Because sockets and http conenctions are seperated, a newly connected socket cannot know the `user id` of current client. Thus you should send such data as soon as you connect to the server via socket.
-  * Content type: `json`
-  * Content example:
+Call this API to get your `user id`. You should provide the nickname and soon you will receive your `user id`.
+  * Sent content type: `json`
+  * Sent content example:
+
     ```
     {
-      "api": "user_id",
+      "api": "get_user_id",
+      "data": {
+        "nickname": "Perqin"
+      }
+    }
+    ```
+  * Received content type: `json`
+  * Received content example:
+
+    ```
+    {
+      "res": "user_id",
       "data": {
         "user_id": "1cac56bcb4bc89adbcbb61cdabc32331"
       }
@@ -65,8 +77,9 @@ Because sockets and http conenctions are seperated, a newly connected socket can
 
 ### Send message
 This powerful API allows you to send many types of message(if supported).
-  * Content type: 'json'
-  * Content example:
+  * Sent content type: `json`
+  * Sent content example:
+
     ```
     {
       "api": "send_msg",
@@ -76,6 +89,28 @@ This powerful API allows you to send many types of message(if supported).
         },
         "to": {
           "id": "1cac56bcb4bc89adbcbb61cdabc32333"
+        },
+        "msg": {
+          "type": "text",
+          "text": "Hello, my name is Foo Bar!"
+        }
+      }
+    }
+    ```
+
+### Receive message
+  * Received content type: `json`
+  * Received content example:
+
+    ```
+    {
+      "res": "msg",
+      "data": {
+        "from": {
+          "id": "1cac56bcb4bc89adbcbb61cdabc32333"
+        },
+        "to": {
+          "id": "1cac56bcb4bc89adbcbb61cdabc32331"
         },
         "msg": {
           "type": "text",
